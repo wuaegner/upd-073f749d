@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>MUC-Shuttle · Tracking ist live</title>
+<style>
+:root{--tinte:#1D1D1F;--t2:#6E6E73;--t3:#424245;--haar:rgb(0 0 0/.09);--gruen:#1F9D55;--gruen-t:#14713B;--gruen-h:rgb(31 157 85/.1);
+--lauf:linear-gradient(135deg,#2BB869,#1F9D55 45%,#16834A);--gelb:#B26A00;--gelb-h:rgb(242 184 76/.18);
+--schatten:0 1px 2px rgb(0 0 0/.04),0 10px 26px -16px rgb(0 0 0/.16);--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#F2F3F5;font-family:var(--sans);color:var(--tinte);-webkit-font-smoothing:antialiased;line-height:1.4}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{padding:44px 0 8px}
+.marke{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gruen-t)}
+h1{font-size:clamp(38px,10vw,62px);font-weight:750;letter-spacing:-.04em;line-height:1.02;margin-top:10px}
+.unter{font-size:18px;color:var(--t3);margin-top:14px;font-weight:500}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:#fff;border:1px solid var(--haar);border-radius:980px;padding:8px 14px 8px 10px;font-size:14px;font-weight:650;box-shadow:var(--schatten)}
+.live i{width:10px;height:10px;border-radius:50%;background:#2BB869;box-shadow:0 0 0 0 rgb(43 184 105/.5);animation:puls 1.8s infinite}
+@keyframes puls{70%{box-shadow:0 0 0 10px rgb(43 184 105/0)}100%{box-shadow:0 0 0 0 rgb(43 184 105/0)}}
+section{padding:44px 0 10px}
+.kap{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gruen-t)}
+h2{font-size:clamp(27px,7vw,40px);font-weight:750;letter-spacing:-.03em;line-height:1.06;margin:8px 0 20px}
+.karte{background:#fff;border:1px solid var(--haar);border-radius:24px;box-shadow:var(--schatten);padding:20px}
+.liste{list-style:none}
+.liste li{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--haar)}
+.liste li:last-child{border-bottom:0}
+.haken{flex:none;width:28px;height:28px;border-radius:50%;background:var(--lauf);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.haken.offen{background:var(--gelb-h);color:var(--gelb)}
+.liste b{display:block;font-size:16.5px}
+.liste span{font-size:14.5px;color:var(--t2)}
+.fluss{display:grid;gap:0}
+.knoten{background:#fff;border:1px solid var(--haar);border-radius:18px;padding:14px 16px;box-shadow:var(--schatten);text-align:center}
+.knoten.gruen{border:2px solid var(--gruen)}
+.knoten h3{font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+.knoten p{font-size:13.5px;color:var(--t2);margin-top:3px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.drei .knoten{padding:12px 6px}.drei h3{font-size:14px}.drei p{font-size:12px}
+.lg{width:30px;height:30px;border-radius:9px;border:1px solid var(--haar);display:grid;place-items:center;background:#fff;flex:none}
+.lg img{width:18px;height:18px}
+.linie{height:30px;position:relative}
+.linie::before{content:"";position:absolute;left:50%;top:3px;bottom:3px;border-left:3px dotted #B4B9C1}
+.linie i{position:absolute;left:50%;top:0;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#2BB869;box-shadow:0 0 0 5px rgb(43 184 105/.2);animation:runter 1.5s linear infinite}
+@keyframes runter{0%{top:0;opacity:0}15%,80%{opacity:1}100%{top:20px;opacity:0}}
+.zahl{font-size:13px;font-weight:700;color:var(--gruen-t);background:var(--gruen-h);border-radius:980px;padding:3px 9px;display:inline-block;margin-top:6px}
+.zeit{position:relative;padding-left:30px}
+.zeit::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:3px;background:linear-gradient(var(--gruen),#C9CED6);border-radius:3px}
+.schritt{position:relative;padding:0 0 22px}
+.schritt::before{content:"";position:absolute;left:-26px;top:4px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #C9CED6}
+.schritt.jetzt::before{background:#2BB869;border-color:#2BB869;box-shadow:0 0 0 6px rgb(43 184 105/.18)}
+.schritt.fertig::before{background:var(--gruen);border-color:var(--gruen)}
+.schritt small{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t2)}
+.schritt b{display:block;font-size:17px;margin-top:2px}
+.schritt span{font-size:14.5px;color:var(--t2)}
+.bitte{border:2px solid var(--gruen);box-shadow:0 18px 40px -22px rgb(31 157 85/.45)}
+.bitte ol{padding-left:22px}.bitte li{padding:8px 0;font-size:16px}.bitte li span{display:block;font-size:14px;color:var(--t2)}
+footer{padding:36px 0 50px;color:var(--t2);font-size:13px;text-align:center}
+.auf{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.auf.sicht{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.auf{opacity:1;transform:none;transition:none}.linie i,.live i{animation:none}}
+</style></head><body>
+<div class="wrap">
+<header>
+<div class="marke">MUC-Shuttle · Update 03.12.2026</div>
+<h1>Seit heute ist dein Tracking live.</h1>
+<p class="unter">Alles, was wir besprochen haben, ist eingerichtet. Jetzt läuft eine Woche Test, dann ist es fertig.</p>
+<div class="live"><i></i>Live seit 03.12. · Testwoche bis 10.12.</div>
+</header>
+
+<section class="auf">
+<div class="kap">1 · Erledigt</div>
+<h2>Was wir besprochen haben</h2>
+<div class="karte"><ul class="liste">
+<li><div class="haken">✓</div><div><b>Sicherung gemacht</b><span>Alter Stand gespeichert, jederzeit zurück.</span></div></li>
+<li><div class="haken">✓</div><div><b>Jede Buchung zählt genau einmal</b><span>Google Ads zählt nur noch einen Zähler. Beide Kampagnen geprüft.</span></div></li>
+<li><div class="haken">✓</div><div><b>Auch wer Cookies ablehnt, wird gezählt</b><span>Anonym, ohne Cookies, so wie Google es vorsieht.</span></div></li>
+<li><div class="haken">✓</div><div><b>WhatsApp, Telefon, Mail und Formular</b><span>Jeder Kontakt wird gezählt, mit der Stelle auf der Seite.</span></div></li>
+<li><div class="haken">✓</div><div><b>„Wie hast du uns gefunden?“ an der Kasse</b><span>Fängt auch Empfehlungen, ChatGPT und Stammkunden ab.</span></div></li>
+<li><div class="haken">✓</div><div><b>Herkunft an jeder Bestellung</b><span>Anzeige, Google-Suche, Maps oder ChatGPT.</span></div></li>
+</ul></div>
+</section>
+
+<section class="auf">
+<div class="kap">2 · So läuft es jetzt</div>
+<h2>Ein Weg, keine Lücken</h2>
+<div class="fluss">
+<div class="knoten"><h3>Kunde kommt auf die Seite</h3><p>über Anzeige, Google, Maps, ChatGPT oder direkt</p></div>
+<div class="linie"><i></i></div>
+<div class="zwei">
+<div class="knoten"><h3>Cookies ja</h3><p>volle Messung</p></div>
+<div class="knoten"><h3>Cookies nein</h3><p>anonyme Messung</p></div>
+</div>
+<div class="linie"><i></i></div>
+<div class="knoten gruen"><h3>Buchung oder Kontakt</h3><p>wird genau einmal gemeldet, mit Betrag und Herkunft</p></div>
+<div class="linie"><i></i></div>
+<div class="drei">
+<div class="knoten"><h3><span class="lg"><img src="../logos/google-ads.svg" alt=""></span></h3><h3>Ads</h3><p>lernt aus echten Buchungen</p></div>
+<div class="knoten"><h3><span class="lg"><img src="../logos/google-analytics.svg" alt=""></span></h3><h3>Analytics</h3><p>zeigt alle Kanäle</p></div>
+<div class="knoten"><h3><span class="lg">🧾</span></h3><h3>Bestellung</h3><p>Antwort des Kunden</p></div>
+</div>
+</div>
+</section>
+
+<section class="auf">
+<div class="kap">3 · Getestet</div>
+<h2>Was schon geprüft ist</h2>
+<div class="karte"><ul class="liste">
+<li><div class="haken">✓</div><div><b>Cookies abgelehnt</b><span>Google bekommt nur anonyme Signale.</span></div></li>
+<li><div class="haken">✓</div><div><b>Cookies akzeptiert</b><span>Volle Messung startet sofort.</span></div></li>
+<li><div class="haken">✓</div><div><b>WhatsApp, Telefon, Mail, Formular</b><span>Alle vier kommen an.</span></div></li>
+<li><div class="haken">✓</div><div><b>Pflichtfeld an der Kasse</b><span>Ist aktiv.</span></div></li>
+<li><div class="haken offen">…</div><div><b>Eine komplette Testbuchung</b><span>Machen wir, sobald du kurz Bescheid gibst (unten).</span></div></li>
+<li><div class="haken">✓</div><div><b>Link im Google-Profil</b><span>Ist eingetragen, Maps-Kunden erkennen wir jetzt sicher.</span></div></li>
+</ul></div>
+</section>
+
+<section class="auf">
+<div class="kap">4 · Fahrplan</div>
+<h2>Wie es weitergeht</h2>
+<div class="karte"><div class="zeit">
+<div class="schritt fertig"><small>03.12. · heute</small><b>Live geschaltet</b><span>Alles eingerichtet und erste Tests bestanden.</span></div>
+<div class="schritt jetzt"><small>03.–10.12.</small><b>Testwoche</b><span>Testbuchung, dann prüfe ich jeden Tag, ob jede Buchung sauber ankommt.</span></div>
+<div class="schritt"><small>ab 10.12.</small><b>Werbung auf echte Buchungen ausrichten</b><span>Mache ich direkt in deinem Google Ads, du musst nichts tun.</span></div>
+<div class="schritt" style="padding-bottom:0"><small>danach</small><b>Werbung lernt aus echten Buchungen</b><span>Du siehst, welcher Kanal wirklich bucht.</span></div>
+</div></div>
+</section>
+
+<section class="auf">
+<div class="kap">5 · Von dir</div>
+<h2>Eine kurze Sache</h2>
+<div class="karte bitte"><ol style="list-style:none;padding-left:0">
+<li><b>Dürfen wir eine Testbuchung anlegen?</b><span>Bekommt ein Fahrer dabei eine Nachricht von Liquid Drive? Dann sprechen wir vorher ab, wie wir das machen.</span></li>
+</ol></div>
+</section>
+
+<footer>Fragen? Schreib mir einfach. · Flo</footer>
+</div>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('sicht');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.auf').forEach(s=>io.observe(s));
+</script>
+</body></html>
